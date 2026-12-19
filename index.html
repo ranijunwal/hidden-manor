@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hidden Manor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='27' cy='27' r='18' fill='%23fff8ea' stroke='%23c98c2b' stroke-width='6'/%3E%3Cline x1='40' y1='40' x2='57' y2='57' stroke='%235a3218' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 1. HOME SCREEN: only title, one big "Play" button, two small buttons -->
+    <section id="screen-home" class="screen screen-home active" aria-label="Home Screen">
+      <div class="home-backdrop" aria-hidden="true"></div>
+      <div class="home-card">
+        <div class="home-title-crest">
+          <span class="home-crest-ornament" aria-hidden="true"></span>
+          <h1 class="game-title">Hidden Manor</h1>
+          <span class="home-crest-ornament" aria-hidden="true"></span>
+        </div>
+        <button id="btn-play" type="button" class="btn btn-primary btn-huge">Play</button>
+        <div class="home-secondary-actions">
+          <button id="btn-how-to" type="button" class="btn btn-secondary btn-small">How to Play</button>
+          <button id="btn-home-leaderboard" type="button" class="btn btn-secondary btn-small">Leaderboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NAME ENTRY SCREEN -->
+    <section id="screen-name" class="screen screen-centered" aria-label="Name Entry Screen">
+      <div class="panel-card">
+        <h2 class="panel-title">Enter Your Name</h2>
+        <p class="panel-subtitle">Type a name to save your high scores!</p>
+        <form id="name-form" class="name-form" novalidate>
+          <input
+            id="player-name-input"
+            type="text"
+            class="text-input"
+            maxlength="20"
+            autocomplete="nickname"
+            placeholder="Your name..."
+            aria-label="Player Name"
+          >
+          <p id="name-error" class="form-error" role="alert" aria-live="polite"></p>
+          <div class="panel-actions">
+            <button id="btn-name-back" type="button" class="btn btn-ghost">Back</button>
+            <button id="btn-quick-play" type="button" class="btn btn-secondary">Play as Guest</button>
+            <button id="btn-start-game" type="submit" class="btn btn-primary">Start Level 1</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. GAME SCREEN -->
+    <section id="screen-game" class="screen screen-game" aria-label="Game Screen">
+      <header class="game-topbar">
+        <div class="topbar-group topbar-info">
+          <span id="hud-player" class="hud-pill hud-player" title="Player Name">Player</span>
+          <span id="hud-level" class="hud-pill hud-level">Level 1</span>
+          <span id="hud-found" class="hud-pill hud-found">Found: 0 / 5</span>
+          <span id="hud-score" class="hud-pill hud-score">Score: 0</span>
+          <span id="hud-combo" class="hud-pill hud-combo hidden">x2</span>
+        </div>
+        <div class="topbar-group topbar-controls">
+          <span id="hud-timer" class="hud-pill hud-timer" aria-live="off">90s</span>
+          <button id="btn-hint" type="button" class="btn-icon btn-hint" title="Use Hint" aria-label="Use Hint">
+            <span class="icon-glyph" aria-hidden="true">💡</span>
+            <span id="hud-hints" class="hint-count">3</span>
+          </button>
+          <button id="btn-pause" type="button" class="btn-icon" title="Pause Game" aria-label="Pause Game">⏸</button>
+          <button id="btn-restart" type="button" class="btn-icon" title="Restart Level" aria-label="Restart Level">🔄</button>
+          <button id="btn-mute" type="button" class="btn-icon" title="Mute or Unmute Sound" aria-label="Mute or Unmute Sound">🔊</button>
+          <button id="btn-game-home" type="button" class="btn-icon" title="Go Home" aria-label="Go Home">🏠</button>
+        </div>
+      </header>
+
+      <main id="game-scene-wrap" class="game-scene-wrap">
+        <div id="game-scene" class="game-scene" aria-label="European Cartoon Room">
+          <!-- Bright European Townhouse & Café-View Cartoon Room SVG backdrop (non-interactive) -->
+          <svg class="room-backdrop" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff8ea"/>
+                <stop offset="100%" stop-color="#f7dfc0"/>
+              </linearGradient>
+              <linearGradient id="wainscotGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#87c5b8"/>
+                <stop offset="100%" stop-color="#64a99b"/>
+              </linearGradient>
+              <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d89054"/>
+                <stop offset="100%" stop-color="#b56a32"/>
+              </linearGradient>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#76cfff"/>
+                <stop offset="100%" stop-color="#dff6ff"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Warm European Cream Plaster Wall -->
+            <rect x="0" y="0" width="1200" height="470" fill="url(#wallGrad)"/>
+
+            <!-- Vintage European Damask/Stripe Accent -->
+            <g opacity="0.2" fill="#e69f66">
+              <rect x="45" y="0" width="22" height="335"/>
+              <rect x="165" y="0" width="22" height="335"/>
+              <rect x="285" y="0" width="22" height="335"/>
+              <rect x="405" y="0" width="22" height="335"/>
+              <rect x="785" y="0" width="22" height="335"/>
+              <rect x="905" y="0" width="22" height="335"/>
+              <rect x="1025" y="0" width="22" height="335"/>
+              <rect x="1145" y="0" width="22" height="335"/>
+            </g>
+
+            <!-- European Wainscoting (lower wall paneling) -->
+            <rect x="0" y="335" width="1200" height="135" fill="url(#wainscotGrad)" stroke="#3d7368" stroke-width="4"/>
+            <g fill="none" stroke="#a6dfd3" stroke-width="3" opacity="0.7">
+              <rect x="30" y="352" width="150" height="92" rx="8"/>
+              <rect x="210" y="352" width="150" height="92" rx="8"/>
+              <rect x="390" y="352" width="150" height="92" rx="8"/>
+              <rect x="660" y="352" width="150" height="92" rx="8"/>
+              <rect x="840" y="352" width="150" height="92" rx="8"/>
+              <rect x="1020" y="352" width="150" height="92" rx="8"/>
+            </g>
+            <rect x="0" y="328" width="1200" height="14" fill="#f5e3c6" stroke="#8a5a32" stroke-width="3"/>
+
+            <!-- Parquet Wooden Floor -->
+            <rect x="0" y="470" width="1200" height="230" fill="url(#floorGrad)"/>
+            <g stroke="#8e4f1f" stroke-width="3" opacity="0.45">
+              <line x1="0" y1="522" x2="1200" y2="522"/>
+              <line x1="0" y1="582" x2="1200" y2="582"/>
+              <line x1="0" y1="644" x2="1200" y2="644"/>
+              <line x1="180" y1="470" x2="110" y2="700"/>
+              <line x1="420" y1="470" x2="380" y2="700"/>
+              <line x1="600" y1="470" x2="600" y2="700"/>
+              <line x1="780" y1="470" x2="820" y2="700"/>
+              <line x1="1020" y1="470" x2="1090" y2="700"/>
+            </g>
+
+            <!-- Arched European French Window overlooking a Pastel Town & Tower -->
+            <g transform="translate(455, 28)">
+              <path d="M12,268 L12,118 A133,118 0 0,1 278,118 L278,268 Z" fill="#fff7ea" stroke="#7c4724" stroke-width="9"/>
+              <clipPath id="euroWindowClip">
+                <path d="M24,256 L24,118 A121,106 0 0,1 266,118 L266,256 Z"/>
+              </clipPath>
+              <g clip-path="url(#euroWindowClip)">
+                <rect class="sky-rect" x="20" y="0" width="250" height="260" fill="url(#skyGrad)"/>
+                <g class="night-sky-stars" fill="#fff7b2" opacity="0">
+                  <circle cx="52" cy="48" r="2.5"/>
+                  <circle cx="88" cy="34" r="2"/>
+                  <circle cx="128" cy="52" r="2.5"/>
+                  <circle cx="176" cy="36" r="2"/>
+                  <circle cx="238" cy="76" r="2.5"/>
+                  <circle cx="64" cy="96" r="1.8"/>
+                  <circle cx="195" cy="108" r="2"/>
+                </g>
+                <circle class="sun-moon" cx="212" cy="58" r="22" fill="#ffe14d"/>
+                <g fill="#ffffff" opacity="0.9">
+                  <circle cx="72" cy="64" r="18"/>
+                  <circle cx="94" cy="58" r="22"/>
+                  <circle cx="116" cy="66" r="16"/>
+                </g>
+                <!-- Distant European Tower / Spire Silhouette -->
+                <polygon points="145,74 152,188 138,188" fill="#92b4d4"/>
+                <polygon points="145,74 150,118 140,118" fill="#779ec4"/>
+                <!-- Pastel European Townhouse Roofs -->
+                <rect x="24" y="168" width="62" height="92" fill="#ffd29d" stroke="#c9854a" stroke-width="3"/>
+                <polygon points="18,168 55,138 92,168" fill="#e56b55"/>
+                <rect x="92" y="182" width="68" height="78" fill="#ffe8a3" stroke="#c99c4a" stroke-width="3"/>
+                <polygon points="86,182 126,154 166,182" fill="#d95d47"/>
+                <rect x="166" y="164" width="102" height="96" fill="#f9c6cf" stroke="#c27482" stroke-width="3"/>
+                <polygon points="160,164 217,132 272,164" fill="#c94b4b"/>
+                <!-- Balcony Flower Box -->
+                <rect x="24" y="232" width="242" height="26" fill="#9b5629"/>
+                <circle cx="58" cy="228" r="10" fill="#ff5d73"/>
+                <circle cx="92" cy="226" r="11" fill="#ffd147"/>
+                <circle cx="132" cy="228" r="10" fill="#ff5d73"/>
+                <circle cx="176" cy="226" r="11" fill="#ff8a47"/>
+                <circle cx="222" cy="228" r="10" fill="#ff5d73"/>
+              </g>
+              <!-- Window Mullions -->
+              <line x1="145" y1="12" x2="145" y2="262" stroke="#7c4724" stroke-width="7"/>
+              <line x1="20" y1="145" x2="270" y2="145" stroke="#7c4724" stroke-width="7"/>
+              <!-- Terracotta Striped Drapes -->
+              <path d="M-8,12 Q32,125 6,274 L-20,274 L-20,12 Z" fill="#e56b55" stroke="#a63c29" stroke-width="4"/>
+              <path d="M298,12 Q258,125 284,274 L310,274 L310,12 Z" fill="#e56b55" stroke="#a63c29" stroke-width="4"/>
+            </g>
+
+            <!-- European Bookshelf & Display Ledge (left) -->
+            <g transform="translate(55, 72)">
+              <rect x="0" y="0" width="250" height="22" rx="8" fill="#8f5129" stroke="#5a3014" stroke-width="4"/>
+              <rect x="24" y="22" width="16" height="26" rx="4" fill="#6d3b1b"/>
+              <rect x="210" y="22" width="16" height="26" rx="4" fill="#6d3b1b"/>
+              <!-- Small Decorative Books -->
+              <rect x="24" y="-34" width="16" height="34" rx="3" fill="#4ea8de" stroke="#2b2340" stroke-width="2"/>
+              <rect x="42" y="-42" width="18" height="42" rx="3" fill="#e76f51" stroke="#2b2340" stroke-width="2"/>
+              <rect x="62" y="-30" width="14" height="30" rx="3" fill="#e9c46a" stroke="#2b2340" stroke-width="2"/>
+            </g>
+
+            <!-- Ornate Gold-Framed Painting of European Alps & Lake (right) -->
+            <g transform="translate(865, 58)">
+              <rect x="0" y="0" width="205" height="145" rx="14" fill="#f4b942" stroke="#7d4a18" stroke-width="7"/>
+              <rect x="15" y="15" width="175" height="115" rx="6" fill="#bce8ff"/>
+              <polygon points="15,110 72,42 126,110" fill="#7aa6c2"/>
+              <polygon points="56,62 72,42 88,62" fill="#ffffff"/>
+              <polygon points="82,110 138,34 190,110" fill="#5b89a6"/>
+              <polygon points="122,55 138,34 154,55" fill="#ffffff"/>
+              <rect x="15" y="106" width="175" height="24" fill="#3fa3c4"/>
+              <circle cx="44" cy="40" r="12" fill="#ffe156"/>
+            </g>
+
+            <!-- Ornate European Carpet -->
+            <ellipse cx="600" cy="596" rx="360" ry="74" fill="#c94c4c" stroke="#7c2323" stroke-width="7"/>
+            <ellipse cx="600" cy="596" rx="305" ry="54" fill="#f4c95d" stroke="#ffffff" stroke-width="4" stroke-dasharray="14 8"/>
+            <ellipse cx="600" cy="596" rx="220" ry="34" fill="#4f9d92"/>
+
+            <!-- Velvet European Sofa (center-left) -->
+            <g transform="translate(85, 315)">
+              <rect x="20" y="0" width="340" height="112" rx="28" fill="#3a6ea5" stroke="#203d5c" stroke-width="6"/>
+              <rect x="0" y="54" width="50" height="106" rx="20" fill="#4d82ba" stroke="#203d5c" stroke-width="6"/>
+              <rect x="330" y="54" width="50" height="106" rx="20" fill="#4d82ba" stroke="#203d5c" stroke-width="6"/>
+              <rect x="46" y="75" width="288" height="65" rx="14" fill="#689cd2" stroke="#203d5c" stroke-width="5"/>
+              <circle cx="115" cy="45" r="7" fill="#203d5c"/>
+              <circle cx="190" cy="45" r="7" fill="#203d5c"/>
+              <circle cx="265" cy="45" r="7" fill="#203d5c"/>
+              <rect x="32" y="140" width="20" height="28" rx="6" fill="#5a3014"/>
+              <rect x="328" y="140" width="20" height="28" rx="6" fill="#5a3014"/>
+            </g>
+
+            <!-- European Bistro Table (center-right) -->
+            <g transform="translate(745, 355)">
+              <ellipse cx="145" cy="14" rx="150" ry="18" fill="#f7efe2" stroke="#6f4423" stroke-width="5"/>
+              <rect x="135" y="30" width="20" height="122" rx="6" fill="#464b56" stroke="#23262e" stroke-width="4"/>
+              <path d="M90,152 Q145,134 200,152" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round"/>
+            </g>
+
+            <!-- Vintage Brass Street-Style Floor Lamp (far right) -->
+            <g transform="translate(1078, 215)">
+              <polygon points="18,0 82,0 98,64 2,64" fill="#ffe074" stroke="#b57d14" stroke-width="5"/>
+              <rect x="44" y="64" width="12" height="220" fill="#5e4b3c"/>
+              <ellipse cx="50" cy="286" rx="36" ry="12" fill="#3f3126"/>
+            </g>
+          </svg>
+
+          <!-- Richly illustrated European storybook scene artwork -->
+          <img id="scene-bg-img" class="scene-bg-img" src="images/scenes/paris_cafe.jpg" alt="" aria-hidden="true">
+
+          <!-- Interactive objects get injected here -->
+          <div id="scene-objects-layer" class="scene-objects-layer"></div>
+          <!-- Atmospheric lantern spotlight for higher levels (non-blocking) -->
+          <div id="lantern-overlay" class="lantern-overlay hidden" aria-hidden="true"></div>
+          <!-- Non-blocking first-time Level 1 onboarding cue -->
+          <div id="onboarding-tip" class="onboarding-tip hidden" role="status">Find &amp; click the items shown below!</div>
+          <!-- Floating feedback (-5s, +combo) -->
+          <div id="scene-fx-layer" class="scene-fx-layer" aria-hidden="true"></div>
+        </div>
+      </main>
+
+      <footer class="game-bottombar" aria-label="Objects to Find">
+        <span class="bottombar-label">Find:</span>
+        <div id="target-bar" class="target-bar"></div>
+      </footer>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="modal-card">
+          <h2 id="pause-title" class="panel-title">Game Paused</h2>
+          <p class="panel-subtitle">Take a quick break! Your timer is stopped.</p>
+          <div class="modal-actions-stack">
+            <button id="btn-resume" type="button" class="btn btn-primary">Resume</button>
+            <button id="btn-pause-restart" type="button" class="btn btn-secondary">Restart Level</button>
+            <button id="btn-pause-home" type="button" class="btn btn-ghost">Home</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RESULT SCREEN -->
+    <section id="screen-result" class="screen screen-centered" aria-label="Result Screen">
+      <div class="panel-card result-card">
+        <h2 id="result-heading" class="panel-title">Level Complete!</h2>
+        <div id="result-stars" class="result-stars" aria-label="Stars Earned">⭐⭐⭐</div>
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-label">Score</span>
+            <strong id="result-score" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Time Left</span>
+            <strong id="result-time" class="stat-value">0s</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Found</span>
+            <strong id="result-found" class="stat-value">0 / 5</strong>
+          </div>
+        </div>
+        <p id="result-message" class="result-message"></p>
+        <p id="result-db-notice" class="db-notice hidden" role="status"></p>
+        <div class="panel-actions result-actions">
+          <button id="btn-next-level" type="button" class="btn btn-primary">Next Level</button>
+          <button id="btn-play-again" type="button" class="btn btn-secondary">Play Again</button>
+        </div>
+        <div class="home-secondary-actions">
+          <button id="btn-result-leaderboard" type="button" class="btn btn-ghost btn-small">Leaderboard</button>
+          <button id="btn-result-home" type="button" class="btn btn-ghost btn-small">Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LEADERBOARD SCREEN -->
+    <section id="screen-leaderboard" class="screen screen-centered" aria-label="Leaderboard Screen">
+      <div class="panel-card leaderboard-card">
+        <h2 class="panel-title">Leaderboard (Top 10)</h2>
+        <p id="leaderboard-notice" class="db-notice hidden" role="status"></p>
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Level</th>
+                <th>Score</th>
+                <th>Time</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr>
+                <td colspan="6" class="empty-row">Loading scores...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-leaderboard-refresh" type="button" class="btn btn-secondary">Refresh</button>
+          <button id="btn-leaderboard-back" type="button" class="btn btn-primary">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY MODAL -->
+    <div id="modal-how-to" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="how-to-title">
+      <div class="modal-card">
+        <h2 id="how-to-title" class="panel-title">How to Play</h2>
+        <ul class="how-to-list">
+          <li>Look at the pictures in the bottom bar and scan the European rooms carefully.</li>
+          <li>Watch out for look-alike decoys, rotated items, and smaller hidden objects!</li>
+          <li>Wrong clicks cost <strong>5 seconds</strong> and reset your combo streak.</li>
+          <li>Find items fast in a row for a <strong>Combo Bonus (x2, x3, x4)</strong>!</li>
+          <li>Levels 8–10 enter the <strong>Midnight Gallery</strong>—move or tap to shine your lantern!</li>
+          <li>You get <strong>3 Hints (💡)</strong> per level, and need <strong>0 hints + ≤1 mistake + 50% time left</strong> for 3 stars.</li>
+        </ul>
+        <button id="btn-close-how-to" type="button" class="btn btn-primary">Got It!</button>
+      </div>
+    </div>
+
+    <!-- Fly animation layer -->
+    <div id="fly-layer" class="fly-layer" aria-hidden="true"></div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/objects.js"></script>
+  <script src="js/anchors.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

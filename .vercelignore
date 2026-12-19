@@ -1,0 +1,9 @@
+*.php
+*.pdf
+*.zip
+Hidden_Manor_CrazyGames
+database.sql
+rough
+.git
+.netlify
+.vercel
